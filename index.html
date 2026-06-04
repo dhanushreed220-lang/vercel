@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ZenFlow — AI Wellness, Yoga & Meditation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --sage:#557f55;--sage-light:#a5c0a5;--sage-dark:#2d412d;
+  --cream:#fdfaf5;--cream2:#faf3e7;--earth:#d4c4b5;
+  --text:#1a2e1a;--text-mid:#4a6a4a;--text-light:#7a9a7a;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--sage-light);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;transition:all .3s;background:rgba(253,250,245,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(85,127,85,0.1)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--sage),var(--sage-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--sage-dark);font-weight:600}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text-mid);font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--sage)}
+.nav-btns{display:flex;gap:12px;align-items:center}
+.btn-ghost{background:none;border:none;color:var(--text-mid);font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;padding:8px 16px}
+.btn-primary{background:linear-gradient(135deg,var(--sage),#779d77);color:#fff;border:none;padding:10px 24px;border-radius:50px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;box-shadow:0 4px 15px rgba(85,127,85,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(85,127,85,0.4)}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:72px}
+.page.active{display:block}
+
+/* HERO */
+#home{background:var(--cream);position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.orb1{width:600px;height:600px;background:rgba(165,192,165,0.3);top:-200px;right:-200px}
+.orb2{width:400px;height:400px;background:rgba(212,192,181,0.3);bottom:-100px;left:-100px}
+.hero{max-width:1200px;margin:0 auto;padding:80px 40px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(85,127,85,0.1);color:var(--sage);font-size:12px;font-weight:500;padding:6px 16px;border-radius:50px;border:1px solid rgba(85,127,85,0.2);margin-bottom:24px}
+.badge-dot{width:8px;height:8px;background:var(--sage);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+h1{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:var(--sage-dark);line-height:1.1;margin-bottom:20px}
+h1 em{background:linear-gradient(135deg,var(--sage),var(--sage-light),#d4a054);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+.hero-desc{color:var(--text-light);font-size:18px;line-height:1.7;margin-bottom:36px;max-width:480px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px}
+.btn-outline{background:rgba(255,255,255,0.7);border:1px solid rgba(85,127,85,0.3);color:var(--text-mid);padding:14px 28px;border-radius:50px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;display:flex;align-items:center;gap:8px}
+.btn-outline:hover{background:#fff;border-color:var(--sage)}
+.btn-large{padding:16px 36px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--sage-dark)}
+.stat-label{font-size:11px;color:var(--text-light);margin-top:2px}
+
+/* BREATHE WIDGET */
+.breathe-widget{display:flex;flex-direction:column;align-items:center;position:relative}
+.breathe-outer{position:relative;display:flex;align-items:center;justify-content:center;width:320px;height:320px}
+.breathe-ring{position:absolute;border-radius:50%;border:1px solid rgba(85,127,85,0.2)}
+.breathe-ring1{width:100%;height:100%;animation:ringPulse 4s ease-in-out infinite}
+.breathe-ring2{width:80%;height:80%;opacity:0.5}
+.breathe-circle{width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,#a5c0a5,var(--sage));display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;animation:breatheAnim 4s ease-in-out infinite;box-shadow:0 20px 60px rgba(85,127,85,0.3)}
+.breathe-icon{font-size:36px;margin-bottom:8px}
+.breathe-label{color:#fff;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300}
+.breathe-time{color:rgba(255,255,255,0.7);font-size:12px;margin-top:4px}
+.float-card{position:absolute;background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.9);border-radius:16px;padding:14px 18px;box-shadow:0 10px 40px rgba(0,0,0,0.08)}
+.float-card.right{right:-20px;top:20px;width:170px}
+.float-card.left{left:-20px;bottom:40px;width:170px}
+.card-icon-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.card-icon{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+.card-label{font-size:11px;font-weight:500;color:var(--text-mid)}
+.card-value{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--sage-dark)}
+.card-sub{font-size:11px;color:#22c55e}
+.stress-bars{display:flex;gap:3px;margin-top:4px}
+.stress-bar{height:5px;flex:1;border-radius:2px}
+
+/* SECTIONS */
+section{padding:80px 40px}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-tag{color:var(--sage);font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;display:block;margin-bottom:12px}
+h2{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--sage-dark);line-height:1.15;margin-bottom:16px}
+.section-desc{color:var(--text-light);font-size:16px;line-height:1.7;max-width:520px}
+
+/* FEATURES GRID */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.feature-card{background:rgba(255,255,255,0.7);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.8);border-radius:24px;padding:32px;transition:all .3s;cursor:pointer}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(85,127,85,0.12)}
+.feature-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;transition:transform .3s}
+.feature-card:hover .feature-icon{transform:scale(1.1)}
+.feature-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--sage-dark);font-weight:500;margin-bottom:10px}
+.feature-desc{color:var(--text-light);font-size:13px;line-height:1.7}
+.feature-link{display:inline-flex;align-items:center;gap:4px;color:var(--text-light);font-size:13px;margin-top:16px;transition:color .2s}
+.feature-card:hover .feature-link{color:var(--sage)}
+
+/* DARK SECTION */
+.dark-section{background:linear-gradient(135deg,#1a2e1a,#2d412d);position:relative;overflow:hidden}
+.dark-section h2{color:#faf3e7}
+.dark-section .section-tag{color:#a5c0a5}
+.classes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.class-card{border-radius:24px;overflow:hidden;cursor:pointer;transition:transform .3s}
+.class-card:hover{transform:translateY(-6px)}
+.class-thumb{height:180px;display:flex;align-items:center;justify-content:center;position:relative}
+.play-btn{width:56px;height:56px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .3s;backdrop-filter:blur(10px)}
+.class-card:hover .play-btn{transform:scale(1.1)}
+.class-tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.2);color:#fff;font-size:11px;padding:4px 10px;border-radius:50px;backdrop-filter:blur(10px)}
+.class-duration{position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.3);color:#fff;font-size:11px;padding:4px 10px;border-radius:50px}
+.class-info{background:rgba(26,46,26,0.7);backdrop-filter:blur(20px);border:1px solid rgba(85,127,85,0.2);padding:16px}
+.class-name{font-family:'Cormorant Garamond',serif;font-size:17px;color:#faf3e7;font-weight:400;margin-bottom:4px}
+.class-teacher{color:#a5c0a5;font-size:11px;margin-bottom:10px}
+.class-meta{display:flex;justify-content:space-between;align-items:center}
+.class-rating{color:#d4a054;font-size:12px}
+.class-students{color:#7a9a7a;font-size:11px}
+
+/* AI SECTION */
+.ai-section{background:var(--cream2)}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:0}
+.chat-box{background:rgba(255,255,255,0.8);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.9);border-radius:28px;padding:24px;box-shadow:0 20px 60px rgba(85,127,85,0.1)}
+.chat-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.chat-avatar{width:40px;height:40px;background:linear-gradient(135deg,var(--sage),var(--sage-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.chat-name{font-size:14px;font-weight:500;color:var(--sage-dark)}
+.chat-status{display:flex;align-items:center;gap:6px;font-size:11px;color:#22c55e}
+.status-dot{width:6px;height:6px;background:#22c55e;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+.voice-bars{display:flex;align-items:center;gap:3px;height:28px}
+.vbar{width:3px;background:var(--sage-light);border-radius:2px;animation:voiceWave .8s ease-in-out infinite}
+.messages{display:flex;flex-direction:column;gap:16px;margin-bottom:20px;max-height:280px;overflow-y:auto}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.msg-avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.msg-ai .msg-avatar{background:linear-gradient(135deg,var(--sage),var(--sage-dark));color:#fff}
+.msg-user .msg-avatar{background:var(--sage-light);color:var(--sage-dark)}
+.msg-bubble{padding:12px 16px;border-radius:18px;font-size:13px;line-height:1.6;max-width:75%}
+.msg-ai .msg-bubble{background:#fff;border:1px solid rgba(85,127,85,0.15);color:var(--text-mid);border-top-left-radius:4px}
+.msg-user .msg-bubble{background:var(--sage);color:#fff;border-top-right-radius:4px}
+.typing{display:flex;gap:4px;padding:12px 16px;background:#fff;border:1px solid rgba(85,127,85,0.15);border-radius:18px;border-top-left-radius:4px;width:fit-content}
+.typing-dot{width:8px;height:8px;background:var(--sage-light);border-radius:50%;animation:pulse .8s ease-in-out infinite}
+.chat-input-row{display:flex;gap:10px;align-items:center}
+#chatInput{flex:1;background:rgba(85,127,85,0.05);border:1px solid rgba(85,127,85,0.2);border-radius:50px;padding:12px 20px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;transition:border-color .2s}
+#chatInput:focus{border-color:var(--sage)}
+.send-btn{width:44px;height:44px;background:linear-gradient(135deg,var(--sage),#779d77);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .3s;flex-shrink:0}
+.send-btn:hover{transform:scale(1.05);box-shadow:0 4px 15px rgba(85,127,85,0.4)}
+.mic-btn{width:44px;height:44px;background:rgba(85,127,85,0.1);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .3s;flex-shrink:0}
+.mic-btn:hover{background:rgba(85,127,85,0.2)}
+.mic-btn.listening{background:#ef4444;animation:pulse .5s ease-in-out infinite}
+
+/* AI COPY */
+.ai-copy .section-tag{margin-top:0}
+.ai-features{display:flex;flex-direction:column;gap:14px;margin:28px 0}
+.ai-feature{display:flex;align-items:center;gap:12px}
+.ai-feature-icon{width:32px;height:32px;background:rgba(85,127,85,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ai-feature-text{font-size:14px;color:var(--text-mid)}
+
+/* TESTIMONIALS */
+.testimonials{background:#fff}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.testi-card{background:rgba(253,250,245,0.8);border:1px solid rgba(255,255,255,0.8);border-radius:24px;padding:28px;transition:all .3s}
+.testi-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(85,127,85,0.1)}
+.stars{color:#d4a054;font-size:13px;margin-bottom:16px;letter-spacing:2px}
+.testi-text{color:var(--text-mid);font-size:14px;line-height:1.7;font-style:italic;margin-bottom:20px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--sage-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600}
+.testi-name{font-size:14px;font-weight:500;color:var(--sage-dark)}
+.testi-role{font-size:11px;color:var(--text-light)}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--sage-dark),#3a5a3a);text-align:center;position:relative;overflow:hidden}
+.cta-section h2{color:#faf3e7;font-size:64px}
+.cta-section .section-tag{color:#a5c0a5}
+.cta-desc{color:rgba(250,243,231,0.7);font-size:18px;max-width:480px;margin:0 auto 40px;line-height:1.7}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--sage-dark);border:none;padding:16px 40px;border-radius:50px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.2)}
+.btn-outline-white{background:transparent;border:2px solid rgba(255,255,255,0.4);color:#faf3e7;padding:16px 40px;border-radius:50px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s}
+.btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,0.1)}
+.cta-note{color:rgba(250,243,231,0.4);font-size:12px;margin-top:20px}
+
+/* FOOTER */
+footer{background:#0d1f0d;padding:60px 40px 30px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-brand .logo-text{color:#faf3e7}
+.footer-desc{color:#557f55;font-size:13px;line-height:1.7;margin-top:12px}
+.footer-col h4{font-family:'Cormorant Garamond',serif;font-size:18px;color:#faf3e7;margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col a{color:#557f55;text-decoration:none;font-size:13px;transition:color .2s}
+.footer-col a:hover{color:#a5c0a5}
+.footer-bottom{border-top:1px solid #1a3a1a;padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{color:#3a5a3a;font-size:12px}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:28px;padding:40px;width:100%;max-width:440px;margin:20px;position:relative}
+.modal-close{position:absolute;top:16px;right:20px;background:none;border:none;font-size:24px;cursor:pointer;color:var(--text-light)}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--sage-dark);margin-bottom:6px}
+.modal-sub{color:var(--text-light);font-size:14px;margin-bottom:28px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:500;color:var(--text-mid);margin-bottom:6px}
+.form-group input{width:100%;border:1px solid rgba(85,127,85,0.25);border-radius:12px;padding:13px 16px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;transition:border-color .2s;background:#fdfaf5}
+.form-group input:focus{border-color:var(--sage)}
+.form-submit{width:100%;background:linear-gradient(135deg,var(--sage),#779d77);color:#fff;border:none;padding:14px;border-radius:50px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;margin-top:8px}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(85,127,85,0.4)}
+.modal-switch{text-align:center;color:var(--text-light);font-size:13px;margin-top:20px}
+.modal-switch a{color:var(--sage);cursor:pointer;font-weight:500}
+.success-msg{text-align:center;padding:20px 0}
+.success-icon{font-size:64px;margin-bottom:16px}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--sage-dark);margin-bottom:8px}
+.success-text{color:var(--text-light);font-size:14px}
+
+/* ANIMATIONS */
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.9)}}
+@keyframes breatheAnim{0%,100%{transform:scale(1);box-shadow:0 20px 60px rgba(85,127,85,.3)}50%{transform:scale(1.08);box-shadow:0 30px 80px rgba(85,127,85,.5)}}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.05);opacity:.2}}
+@keyframes voiceWave{0%,100%{height:6px}50%{height:22px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .7s ease-out forwards}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  h1{font-size:48px}
+  .breathe-widget{display:none}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .classes-grid{grid-template-columns:1fr 1fr}
+  .ai-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  section{padding:60px 20px}
+  h2{font-size:38px}
+  .hero{padding:40px 20px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cta-section h2{font-size:42px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#" onclick="showPage('home')">
+    <div class="logo-icon">🌿</div>
+    <span class="logo-text">ZenFlow</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('yoga')">Yoga</a></li>
+    <li><a href="#" onclick="showPage('meditation')">Meditation</a></li>
+    <li><a href="#" onclick="showPage('nutrition')">Nutrition</a></li>
+    <li><a href="#" onclick="showPage('fitness')">Fitness</a></li>
+    <li><a href="#" onclick="showPage('aicoach')">AI Coach</a></li>
+  </ul>
+  <div class="nav-btns">
+    <button class="btn-ghost" onclick="openModal('login')">Sign In</button>
+    <button class="btn-primary" onclick="openModal('signup')">Start Free Trial</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME PAGE ═══════════ -->
+<div id="home" class="page active">
+
+  <!-- HERO -->
+  <section id="heroSection" style="padding:0;background:var(--cream);position:relative;overflow:hidden">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="hero">
+      <div class="fade-up">
+        <div class="hero-badge"><span class="badge-dot"></span> AI-Powered Wellness Platform</div>
+        <h1>Find Your<br><em>Perfect Flow</em></h1>
+        <p class="hero-desc">An AI wellness companion that guides your yoga, meditation, nutrition and fitness — personalized to you, available always.</p>
+        <div class="hero-btns">
+          <button class="btn-primary btn-large" onclick="openModal('signup')">Begin Your Journey →</button>
+          <button class="btn-outline" onclick="showPage('aicoach')">▶ Try AI Coach</button>
+        </div>
+        <div class="stats">
+          <div><div class="stat-val">50K+</div><div class="stat-label">Active Members</div></div>
+          <div><div class="stat-val">200+</div><div class="stat-label">Expert Classes</div></div>
+          <div><div class="stat-val">98%</div><div class="stat-label">Satisfaction</div></div>
+          <div><div class="stat-val">24/7</div><div class="stat-label">AI Support</div></div>
+        </div>
+      </div>
+      <div class="breathe-widget">
+        <div class="breathe-outer">
+          <div class="breathe-ring breathe-ring1"></div>
+          <div class="breathe-ring breathe-ring2"></div>
+          <div class="breathe-circle" id="breatheCircle">
+            <div class="breathe-icon">🌬️</div>
+            <div class="breathe-label" id="breatheLabel">Inhale</div>
+            <div class="breathe-time" id="breatheTime">4 seconds</div>
+          </div>
+          <div class="float-card right">
+            <div class="card-icon-row"><div class="card-icon" style="background:#fee2e2">❤️</div><span class="card-label">Heart Rate</span></div>
+            <div class="card-value">72 <span style="font-size:13px;color:var(--text-light)">bpm</span></div>
+            <div class="card-sub">↓ Calming down</div>
+          </div>
+          <div class="float-card left">
+            <div class="card-icon-row"><div class="card-icon" style="background:#f0fdf4">🧠</div><span class="card-label">Stress Level</span></div>
+            <div class="card-value">Low</div>
+            <div class="stress-bars">
+              <div class="stress-bar" style="background:var(--sage)"></div>
+              <div class="stress-bar" style="background:var(--sage)"></div>
+              <div class="stress-bar" style="background:#e5e7eb"></div>
+              <div class="stress-bar" style="background:#e5e7eb"></div>
+              <div class="stress-bar" style="background:#e5e7eb"></div>
+            </div>
+          </div>
+        </div>
+        <p style="color:var(--text-light);font-size:13px;margin-top:20px;text-align:center">Interactive breathwork guide</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section style="background:#fff">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:0">
+        <span class="section-tag">Everything You Need</span>
+        <h2>Your Complete <em style="background:linear-gradient(135deg,var(--sage),var(--sage-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal">Wellness Hub</em></h2>
+        <p class="section-desc" style="margin:0 auto">Six powerful pillars of wellness, united by AI and guided by science.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" onclick="showPage('aicoach')">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#a5c0a5,#557f55)">🧠</div>
+          <div class="feature-title">AI Wellness Coach</div>
+          <p class="feature-desc">Your personal AI guide for yoga, meditation, nutrition and fitness — 24/7 with voice interaction.</p>
+          <div class="feature-link">Explore →</div>
+        </div>
+        <div class="feature-card" onclick="showPage('yoga')">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#86efac,#16a34a)">🧘</div>
+          <div class="feature-title">Yoga & Movement</div>
+          <p class="feature-desc">200+ guided classes from sunrise flows to deep yin, personalized to your level and goals.</p>
+          <div class="feature-link">Explore →</div>
+        </div>
+        <div class="feature-card" onclick="showPage('meditation')">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#a5b4fc,#6366f1)">🌙</div>
+          <div class="feature-title">Meditation & Sleep</div>
+          <p class="feature-desc">Guided breathwork, mindfulness sessions, sleep stories and soundscapes.</p>
+          <div class="feature-link">Explore →</div>
+        </div>
+        <div class="feature-card" onclick="showPage('nutrition')">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#fca5a5,#ef4444)">🥗</div>
+          <div class="feature-title">Holistic Nutrition</div>
+          <p class="feature-desc">AI-curated meal plans, anti-inflammatory recipes and expert guidance.</p>
+          <div class="feature-link">Explore →</div>
+        </div>
+        <div class="feature-card" onclick="showPage('fitness')">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#fed7aa,#f97316)">🔥</div>
+          <div class="feature-title">Fitness & Strength</div>
+          <p class="feature-desc">Build functional strength, flexibility and endurance with science-backed programs.</p>
+          <div class="feature-link">Explore →</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#99f6e4,#0d9488)">🛡️</div>
+          <div class="feature-title">Health Tracking</div>
+          <p class="feature-desc">Monitor HRV, sleep quality, stress levels and recovery with data-driven insights.</p>
+          <div class="feature-link">Explore →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSES -->
+  <section class="dark-section">
+    <div class="section-inner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:16px">
+        <div><span class="section-tag">Featured Classes</span><h2>Start Practicing <em style="color:#a5c0a5;font-style:normal">Today</em></h2></div>
+        <a href="#" onclick="showPage('yoga')" style="color:#a5c0a5;font-size:14px;text-decoration:none">View all classes →</a>
+      </div>
+      <div class="classes-grid">
+        <div class="class-card">
+          <div class="class-thumb" style="background:linear-gradient(135deg,#fcd34d,#f97316)">
+            <div class="play-btn">▶</div>
+            <span class="class-tag">Yoga</span>
+            <span class="class-duration">⏱ 45 min</span>
+          </div>
+          <div class="class-info">
+            <div class="class-name">Morning Vinyasa Flow</div>
+            <div class="class-teacher">Maya Patel · All Levels</div>
+            <div class="class-meta"><span class="class-rating">★ 4.9</span><span class="class-students">2,847 students</span></div>
+          </div>
+        </div>
+        <div class="class-card">
+          <div class="class-thumb" style="background:linear-gradient(135deg,#a5b4fc,#6366f1)">
+            <div class="play-btn">▶</div>
+            <span class="class-tag">Meditation</span>
+            <span class="class-duration">⏱ 30 min</span>
+          </div>
+          <div class="class-info">
+            <div class="class-name">Deep Sleep Meditation</div>
+            <div class="class-teacher">James Okafor · Beginner</div>
+            <div class="class-meta"><span class="class-rating">★ 4.8</span><span class="class-students">3,201 students</span></div>
+          </div>
+        </div>
+        <div class="class-card">
+          <div class="class-thumb" style="background:linear-gradient(135deg,#fca5a5,#ef4444)">
+            <div class="play-btn">▶</div>
+            <span class="class-tag">Fitness</span>
+            <span class="class-duration">⏱ 40 min</span>
+          </div>
+          <div class="class-info">
+            <div class="class-name">Core Strength & Stability</div>
+            <div class="class-teacher">Sofia Reyes · Intermediate</div>
+            <div class="class-meta"><span class="class-rating">★ 4.9</span><span class="class-students">1,923 students</span></div>
+          </div>
+        </div>
+        <div class="class-card">
+          <div class="class-thumb" style="background:linear-gradient(135deg,#6ee7b7,#059669)">
+            <div class="play-btn">▶</div>
+            <span class="class-tag">Breathwork</span>
+            <span class="class-duration">⏱ 20 min</span>
+          </div>
+          <div class="class-info">
+            <div class="class-name">Breathwork for Anxiety</div>
+            <div class="class-teacher">Anika Sharma · All Levels</div>
+            <div class="class-meta"><span class="class-rating">★ 5.0</span><span class="class-students">4,102 students</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI SECTION -->
+  <section class="ai-section">
+    <div class="section-inner">
+      <div class="ai-grid">
+        <div class="chat-box">
+          <div class="chat-header">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="chat-avatar">🧠</div>
+              <div>
+                <div class="chat-name">Zara — AI Wellness Coach</div>
+                <div class="chat-status"><span class="status-dot"></span>Active now</div>
+              </div>
+            </div>
+            <div class="voice-bars">
+              <div class="vbar" style="animation-delay:0s"></div>
+              <div class="vbar" style="animation-delay:.1s"></div>
+              <div class="vbar" style="animation-delay:.2s"></div>
+              <div class="vbar" style="animation-delay:.3s"></div>
+              <div class="vbar" style="animation-delay:.2s"></div>
+              <div class="vbar" style="animation-delay:.1s"></div>
+            </div>
+          </div>
+          <div class="messages" id="homeMessages">
+            <div class="msg msg-ai">
+              <div class="msg-avatar">Z</div>
+              <div class="msg-bubble">Good morning! Your HRV is slightly low. I recommend a gentle yin yoga session. Shall I create a personalized sequence? 🌿</div>
+            </div>
+            <div class="msg msg-user">
+              <div class="msg-avatar">Y</div>
+              <div class="msg-bubble">Yes please! Also suggest a calming breakfast.</div>
+            </div>
+            <div class="msg msg-ai">
+              <div class="msg-avatar">Z</div>
+              <div class="msg-bubble">✨ I've prepared a 30-min restorative flow, box breathing session, and a golden turmeric oat bowl recipe. Tap below to begin!</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <input id="homeChat" placeholder="Ask Zara anything..." style="flex:1;background:rgba(85,127,85,0.05);border:1px solid rgba(85,127,85,0.2);border-radius:50px;padding:12px 20px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none"/>
+            <button class="send-btn" onclick="showPage('aicoach')">→</button>
+          </div>
+        </div>
+        <div class="ai-copy">
+          <span class="section-tag">AI-Powered</span>
+          <h2>Meet <em style="background:linear-gradient(135deg,var(--sage),var(--sage-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal">Zara</em>, Your AI Coach</h2>
+          <p style="color:var(--text-light);font-size:16px;line-height:1.7;margin-bottom:8px">Zara analyzes your biometrics, mood and goals to deliver hyper-personalized yoga sequences, meal plans and meditation — with natural voice interaction.</p>
+          <div class="ai-features">
+            <div class="ai-feature"><div class="ai-feature-icon">⚡</div><span class="ai-feature-text">Real-time biometric analysis and recommendations</span></div>
+            <div class="ai-feature"><div class="ai-feature-icon">🎙️</div><span class="ai-feature-text">Voice-guided breathwork and meditation sessions</span></div>
+            <div class="ai-feature"><div class="ai-feature-icon">☀️</div><span class="ai-feature-text">Dynamic daily wellness plans that adapt to you</span></div>
+            <div class="ai-feature"><div class="ai-feature-icon">🛡️</div><span class="ai-feature-text">Evidence-based nutrition and recovery guidance</span></div>
+          </div>
+          <button class="btn-primary btn-large" onclick="showPage('aicoach')">Chat with Zara →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-inner">
+      <div style="text-align:center"><span class="section-tag">Community Love</span><h2>Real <em style="background:linear-gradient(135deg,var(--sage),#d4a054);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal">Transformations</em></h2></div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">"ZenFlow transformed my mornings. The AI coach knows exactly what I need — whether it's energizing flow or restorative session. I've never felt better."</p>
+          <div class="testi-author"><div class="testi-avatar">SC</div><div><div class="testi-name">Sarah Chen</div><div class="testi-role">Product Designer</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">"The nutrition AI is incredible. It created a whole anti-inflammatory meal plan based on my goals and the recipes are actually delicious. Lost 12 lbs in 2 months."</p>
+          <div class="testi-author"><div class="testi-avatar">MW</div><div><div class="testi-name">Marcus Williams</div><div class="testi-role">Software Engineer</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">"Even as a yoga teacher, I learn something new every week. The class variety is unmatched and the AI breathwork sessions have deepened my own practice."</p>
+          <div class="testi-author"><div class="testi-avatar">PN</div><div><div class="testi-name">Priya Nair</div><div class="testi-role">Yoga Teacher</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="section-inner" style="text-align:center">
+      <span class="section-tag">Start Today</span>
+      <h2>Your Wellness<br>Journey Begins</h2>
+      <p class="cta-desc">Join 50,000+ people who transformed their health with ZenFlow. 14-day free trial. No credit card required.</p>
+      <div class="cta-btns">
+        <button class="btn-white" onclick="openModal('signup')">Begin Free Trial →</button>
+        <button class="btn-outline-white" onclick="showPage('yoga')">▶ Explore Classes</button>
+      </div>
+      <p class="cta-note">Free 14-day trial · Cancel anytime · No credit card required</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><div class="logo-icon">🌿</div><span class="logo-text">ZenFlow</span></div>
+          <p class="footer-desc">AI-powered wellness for mind, body and spirit. Your journey to health starts here.</p>
+        </div>
+        <div class="footer-col"><h4>Platform</h4><ul><li><a href="#" onclick="showPage('yoga')">Yoga Classes</a></li><li><a href="#" onclick="showPage('meditation')">Meditation</a></li><li><a href="#" onclick="showPage('nutrition')">Nutrition</a></li><li><a href="#" onclick="showPage('fitness')">Fitness</a></li><li><a href="#" onclick="showPage('aicoach')">AI Coach</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+        <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Contact Us</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span class="footer-copy">© 2025 ZenFlow. All rights reserved.</span><span class="footer-copy">Made with 🌿 for your wellness</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════ AI COACH PAGE ═══════════ -->
+<div id="aicoach" class="page">
+  <div style="max-width:860px;margin:0 auto;padding:24px;height:calc(100vh - 72px);display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;background:rgba(255,255,255,0.8);backdrop-filter:blur(20px);border:1px solid rgba(85,127,85,0.15);border-radius:20px;padding:16px 20px">
+      <div class="chat-avatar">🧠</div>
+      <div style="flex:1">
+        <div class="chat-name" style="font-size:16px">Zara — AI Wellness Coach</div>
+        <div class="chat-status" id="zaraStatus"><span class="status-dot"></span>Ready to help</div>
+      </div>
+      <button onclick="toggleVoice()" id="voiceBtn" style="background:rgba(85,127,85,0.1);border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px" title="Toggle voice">🔊</button>
+      <button onclick="showPage('home')" style="background:rgba(85,127,85,0.1);border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:16px">←</button>
+    </div>
+
+    <!-- Quick prompts -->
+    <div id="quickPrompts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
+      <button onclick="sendQuick('Create a morning yoga sequence for me')" style="background:rgba(255,255,255,0.8);border:1px solid rgba(85,127,85,0.2);border-radius:12px;padding:10px 12px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text-mid);text-align:left;transition:all .2s" onmouseover="this.style.borderColor='#557f55'" onmouseout="this.style.borderColor='rgba(85,127,85,0.2)'">🧘 Morning yoga sequence</button>
+      <button onclick="sendQuick('Guide me through breathwork for anxiety')" style="background:rgba(255,255,255,0.8);border:1px solid rgba(85,127,85,0.2);border-radius:12px;padding:10px 12px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text-mid);text-align:left;transition:all .2s" onmouseover="this.style.borderColor='#557f55'" onmouseout="this.style.borderColor='rgba(85,127,85,0.2)'">🌬️ Breathwork for anxiety</button>
+      <button onclick="sendQuick('Suggest an anti-inflammatory meal plan')" style="background:rgba(255,255,255,0.8);border:1px solid rgba(85,127,85,0.2);border-radius:12px;padding:10px 12px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text-mid);text-align:left;transition:all .2s" onmouseover="this.style.borderColor='#557f55'" onmouseout="this.style.borderColor='rgba(85,127,85,0.2)'">🥗 Anti-inflammatory meals</button>
+      <button onclick="sendQuick('Design a 20-minute HIIT workout for me')" style="background:rgba(255,255,255,0.8);border:1px solid rgba(85,127,85,0.2);border-radius:12px;padding:10px 12px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text-mid);text-align:left;transition:all .2s" onmouseover="this.style.borderColor='#557f55'" onmouseout="this.style.borderColor='rgba(85,127,85,0.2)'">🔥 20-min HIIT workout</button>
+      <button onclick="sendQuick('Help me meditate for better sleep tonight')" style="background:rgba(255,255,255,0.8);border:1px solid rgba(85,127,85,0.2);border-radius:12px;padding:10px 12px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text-mid);text-align:left;transition:all .2s" onmouseover="this.style.borderColor='#557f55'" onmouseout="this.style.borderColor='rgba(85,127,85,0.2)'">🌙 Meditate for sleep</button>
+      <button onclick="sendQuick('Give me a full wellness analysis and tips')" style="background:rgba(255,255,255,0.8);border:1px solid rgba(85,127,85,0.2);border-radius:12px;padding:10px 12px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text-mid);text-align:left;transition:all .2s" onmouseover="this.style.borderColor='#557f55'" onmouseout="this.style.borderColor='rgba(85,127,85,0.2)'">⚡ Wellness analysis</button>
+    </div>
+
+    <!-- Messages -->
+    <div id="chatMessages" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:4px 0;margin-bottom:16px">
+      <div class="msg msg-ai">
+        <div class="msg-avatar">Z</div>
+        <div class="msg-bubble">Namaste 🙏 I'm Zara, your AI wellness coach. I'm here to guide your yoga, meditation, nutrition and fitness journey. How can I support your wellbeing today?</div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div style="background:rgba(255,255,255,0.9);border:1px solid rgba(85,127,85,0.2);border-radius:20px;padding:12px 16px">
+      <div class="chat-input-row">
+        <input id="chatInput" placeholder="Ask Zara about yoga, meditation, nutrition or fitness..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"/>
+        <button class="mic-btn" id="micBtn" onclick="toggleListen()" title="Voice input">🎙️</button>
+        <button class="send-btn" onclick="sendMessage()">→</button>
+      </div>
+      <p style="text-align:center;font-size:11px;color:var(--text-light);margin-top:8px">Powered by Claude AI · Press Enter to send · 🎙️ for voice</p>
+    </div>
+
+    <!-- API Key notice (error fallback) -->
+    <div id="apiNotice" style="background:rgba(255,243,205,0.9);border:1px solid rgba(234,179,8,0.3);border-radius:12px;padding:12px 16px;margin-top:10px;font-size:12px;color:#92400e;display:none">
+      ⚠️ AI is not responding. Make sure <strong>ANTHROPIC_API_KEY</strong> is set in Vercel → Settings → Environment Variables, then redeploy.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ YOGA PAGE ═══════════ -->
+<div id="yoga" class="page">
+  <div style="background:linear-gradient(135deg,#2d412d,#1a2e1a);padding:60px 40px;text-align:center">
+    <span class="section-tag">200+ Classes</span>
+    <h2 style="color:#faf3e7">Find Your <em style="color:#a5c0a5;font-style:normal">Practice</em></h2>
+    <p style="color:rgba(250,243,231,0.6);font-size:16px;max-width:480px;margin:0 auto">From gentle beginner flows to advanced power yoga — every class guided by world-class teachers.</p>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:48px 40px">
+    <div style="display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap">
+      <button onclick="filterYoga('All')" id="filter-All" style="background:var(--sage);color:#fff;border:none;padding:8px 20px;border-radius:50px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif">All</button>
+      <button onclick="filterYoga('Vinyasa')" id="filter-Vinyasa" style="background:#fff;border:1px solid rgba(85,127,85,0.2);color:var(--text-mid);padding:8px 20px;border-radius:50px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif">Vinyasa</button>
+      <button onclick="filterYoga('Yin')" id="filter-Yin" style="background:#fff;border:1px solid rgba(85,127,85,0.2);color:var(--text-mid);padding:8px 20px;border-radius:50px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif">Yin</button>
+      <button onclick="filterYoga('Hatha')" id="filter-Hatha" style="background:#fff;border:1px solid rgba(85,127,85,0.2);color:var(--text-mid);padding:8px 20px;border-radius:50px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif">Hatha</button>
+      <button onclick="filterYoga('Restorative')" id="filter-Restorative" style="background:#fff;border:1px solid rgba(85,127,85,0.2);color:var(--text-mid);padding:8px 20px;border-radius:50px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif">Restorative</button>
+    </div>
+    <div class="classes-grid" id="yogaGrid">
+      <div class="class-card yoga-class" data-cat="Vinyasa"><div class="class-thumb" style="background:linear-gradient(135deg,#fcd34d,#f97316)"><div class="play-btn">▶</div><span class="class-tag">Vinyasa</span><span class="class-duration">⏱ 45 min</span></div><div class="class-info"><div class="class-name">Sunrise Vinyasa Flow</div><div class="class-teacher">Maya Patel · All Levels</div><div class="class-meta"><span class="class-rating">★ 4.9</span><span class="class-students">2,847</span></div></div></div>
+      <div class="class-card yoga-class" data-cat="Yin"><div class="class-thumb" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed)"><div class="play-btn">▶</div><span class="class-tag">Yin</span><span class="class-duration">⏱ 60 min</span></div><div class="class-info"><div class="class-name">Deep Yin Release</div><div class="class-teacher">Anika Sharma · Beginner</div><div class="class-meta"><span class="class-rating">★ 4.8</span><span class="class-students">1,923</span></div></div></div>
+      <div class="class-card yoga-class" data-cat="Hatha"><div class="class-thumb" style="background:linear-gradient(135deg,#a5c0a5,#557f55)"><div class="play-btn">▶</div><span class="class-tag">Hatha</span><span class="class-duration">⏱ 40 min</span></div><div class="class-info"><div class="class-name">Core & Balance Hatha</div><div class="class-teacher">James Okafor · Intermediate</div><div class="class-meta"><span class="class-rating">★ 4.7</span><span class="class-students">1,567</span></div></div></div>
+      <div class="class-card yoga-class" data-cat="Restorative"><div class="class-thumb" style="background:linear-gradient(135deg,#6ee7b7,#059669)"><div class="play-btn">▶</div><span class="class-tag">Restorative</span><span class="class-duration">⏱ 50 min</span></div><div class="class-info"><div class="class-name">Restorative Healing Flow</div><div class="class-teacher">Sofia Reyes · Beginner</div><div class="class-meta"><span class="class-rating">★ 5.0</span><span class="class-students">3,201</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MEDITATION PAGE ═══════════ -->
+<div id="meditation" class="page">
+  <div style="background:linear-gradient(135deg,#1e1b4b,#312e81,#2d412d);padding:60px 40px;text-align:center">
+    <span class="section-tag" style="color:#a5b4fc">Stillness Awaits</span>
+    <h2 style="color:#faf3e7">Quiet the <em style="color:#c4b5fd;font-style:normal">Mind</em></h2>
+    <p style="color:rgba(250,243,231,0.6);max-width:480px;margin:0 auto">Guided meditations, breathwork, sleep stories and soundscapes.</p>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:48px 40px">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--sage-dark);margin-bottom:24px">Featured Sessions</h3>
+    <div class="features-grid" style="margin-top:0;margin-bottom:48px">
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#a5b4fc,#6366f1)">🧘</div><div class="feature-title">Morning Mindfulness</div><p class="feature-desc">10 min · Start your day with clarity and intention.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#93c5fd,#3b82f6)">🌙</div><div class="feature-title">Deep Sleep Journey</div><p class="feature-desc">25 min · Drift into deep, restorative sleep.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#99f6e4,#0d9488)">🌬️</div><div class="feature-title">Box Breathing for Calm</div><p class="feature-desc">8 min · Regulate your nervous system quickly.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#a5c0a5,#557f55)">🫁</div><div class="feature-title">Body Scan Relaxation</div><p class="feature-desc">20 min · Release tension from head to toe.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#fca5a5,#ef4444)">❤️</div><div class="feature-title">Loving Kindness (Metta)</div><p class="feature-desc">15 min · Cultivate compassion for yourself and others.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#86efac,#16a34a)">🌲</div><div class="feature-title">Forest Soundscape</div><p class="feature-desc">60 min · Immersive nature sounds for focus or sleep.</p></div>
+    </div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--sage-dark);margin-bottom:24px">Breathwork Techniques</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="feature-card"><div style="background:#e0e7ff;color:#4338ca;font-size:12px;font-weight:600;padding:4px 12px;border-radius:50px;display:inline-block;margin-bottom:12px">4-7-8 Breathing</div><p class="feature-desc">Inhale 4s, Hold 7s, Exhale 8s. Powerful for sleep and anxiety relief.</p></div>
+      <div class="feature-card"><div style="background:#ccfbf1;color:#0f766e;font-size:12px;font-weight:600;padding:4px 12px;border-radius:50px;display:inline-block;margin-bottom:12px">Box Breathing</div><p class="feature-desc">Equal 4-count inhale, hold, exhale, hold. Used by Navy SEALs for focus.</p></div>
+      <div class="feature-card"><div style="background:#ffedd5;color:#c2410c;font-size:12px;font-weight:600;padding:4px 12px;border-radius:50px;display:inline-block;margin-bottom:12px">Wim Hof Method</div><p class="feature-desc">30 deep breaths then retention. Energizing and immune-boosting.</p></div>
+      <div class="feature-card"><div style="background:#f3e8ff;color:#7e22ce;font-size:12px;font-weight:600;padding:4px 12px;border-radius:50px;display:inline-block;margin-bottom:12px">Alternate Nostril</div><p class="feature-desc">Balance brain hemispheres. Deeply calming and focusing.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ NUTRITION PAGE ═══════════ -->
+<div id="nutrition" class="page">
+  <div style="background:linear-gradient(135deg,#064e3b,#065f46);padding:60px 40px;text-align:center">
+    <span class="section-tag" style="color:#6ee7b7">Eat to Thrive</span>
+    <h2 style="color:#faf3e7">Nourish Your <em style="color:#6ee7b7;font-style:normal">Whole Self</em></h2>
+    <p style="color:rgba(250,243,231,0.6);max-width:480px;margin:0 auto">AI-crafted meal plans, anti-inflammatory recipes and expert nutrition guidance.</p>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:48px 40px">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--sage-dark);margin-bottom:24px">Curated Meal Plans</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px">
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#86efac,#16a34a)">🌿</div><div class="feature-title">Anti-Inflammatory Reset</div><p class="feature-desc">7 days · Reduce inflammation, boost energy and clarity.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#a5c0a5,#557f55)">❤️</div><div class="feature-title">Yoga Practitioner Plan</div><p class="feature-desc">14 days · Fuel your practice and speed up recovery.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#99f6e4,#0d9488)">⚡</div><div class="feature-title">Plant-Based Performance</div><p class="feature-desc">30 days · Complete nutrition, zero animal products.</p></div>
+    </div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--sage-dark);margin-bottom:24px">Featured Recipes</h3>
+    <div class="features-grid" style="margin-top:0">
+      <div class="feature-card"><div style="font-size:40px;margin-bottom:12px">🥣</div><div class="feature-title">Golden Turmeric Oat Bowl</div><p class="feature-desc">10 min · 380 kcal · Breakfast · Anti-inflammatory</p></div>
+      <div class="feature-card"><div style="font-size:40px;margin-bottom:12px">🥗</div><div class="feature-title">Avocado Quinoa Power Salad</div><p class="feature-desc">15 min · 420 kcal · Lunch · High-protein</p></div>
+      <div class="feature-card"><div style="font-size:40px;margin-bottom:12px">🍲</div><div class="feature-title">Lentil Dal with Basmati</div><p class="feature-desc">25 min · 510 kcal · Dinner · Plant-based</p></div>
+      <div class="feature-card"><div style="font-size:40px;margin-bottom:12px">🥤</div><div class="feature-title">Ashwagandha Cacao Smoothie</div><p class="feature-desc">5 min · 280 kcal · Snack · Adaptogenic</p></div>
+      <div class="feature-card"><div style="font-size:40px;margin-bottom:12px">🐟</div><div class="feature-title">Baked Salmon Herb Crust</div><p class="feature-desc">30 min · 460 kcal · Dinner · Omega-3 rich</p></div>
+      <div class="feature-card"><div style="font-size:40px;margin-bottom:12px">🫙</div><div class="feature-title">Chia Pudding Parfait</div><p class="feature-desc">5 min · 310 kcal · Breakfast · Gut health</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FITNESS PAGE ═══════════ -->
+<div id="fitness" class="page">
+  <div style="background:linear-gradient(135deg,#7c2d12,#9a3412);padding:60px 40px;text-align:center">
+    <span class="section-tag" style="color:#fed7aa">Move with Purpose</span>
+    <h2 style="color:#faf3e7">Build <em style="color:#fed7aa;font-style:normal">Strength</em> & Resilience</h2>
+    <p style="color:rgba(250,243,231,0.6);max-width:480px;margin:0 auto">Science-backed fitness programs that complement your yoga practice.</p>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:48px 40px">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--sage-dark);margin-bottom:24px">Training Programs</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px">
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#fca5a5,#ef4444)">🔥</div><div class="feature-title">30-Day Yoga Fusion</div><p class="feature-desc">All Levels · 30 days · Blend yoga and functional movement.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#fde68a,#f59e0b)">⚡</div><div class="feature-title">HIIT & Recovery</div><p class="feature-desc">Intermediate · 21 days · High-intensity paired with restorative yoga.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#99f6e4,#0d9488)">🛡️</div><div class="feature-title">Mobility Mastery</div><p class="feature-desc">All Levels · 14 days · Unlock full-body mobility and reduce pain.</p></div>
+    </div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--sage-dark);margin-bottom:24px">Individual Workouts</h3>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="feature-card" style="display:flex;align-items:center;gap:16px;padding:20px 24px"><div style="font-size:28px">🔥</div><div style="flex:1"><div class="feature-title" style="margin-bottom:4px">Full Body HIIT Blast</div><p class="feature-desc">25 min · 320 cal · High intensity</p></div><span style="background:#fee2e2;color:#dc2626;font-size:12px;padding:4px 12px;border-radius:50px">High</span></div>
+      <div class="feature-card" style="display:flex;align-items:center;gap:16px;padding:20px 24px"><div style="font-size:28px">🧘</div><div style="flex:1"><div class="feature-title" style="margin-bottom:4px">Hip Flexor & Core Release</div><p class="feature-desc">20 min · 120 cal · Mobility</p></div><span style="background:#dcfce7;color:#16a34a;font-size:12px;padding:4px 12px;border-radius:50px">Low</span></div>
+      <div class="feature-card" style="display:flex;align-items:center;gap:16px;padding:20px 24px"><div style="font-size:28px">💪</div><div style="flex:1"><div class="feature-title" style="margin-bottom:4px">Upper Body Strength Flow</div><p class="feature-desc">35 min · 240 cal · Strength</p></div><span style="background:#fef9c3;color:#ca8a04;font-size:12px;padding:4px 12px;border-radius:50px">Medium</span></div>
+      <div class="feature-card" style="display:flex;align-items:center;gap:16px;padding:20px 24px"><div style="font-size:28px">🏃</div><div style="flex:1"><div class="feature-title" style="margin-bottom:4px">Cardio Flow Yoga</div><p class="feature-desc">40 min · 350 cal · Cardio</p></div><span style="background:#fef9c3;color:#ca8a04;font-size:12px;padding:4px 12px;border-radius:50px">Medium</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MODALS ═══════════ -->
+<div class="modal-overlay" id="signupModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signup')">×</button>
+    <div id="signupContent">
+      <h3>Create account</h3>
+      <p class="modal-sub">Start your 14-day free trial today.</p>
+      <div class="form-group"><label>Full name</label><input type="text" id="signupName" placeholder="Your full name"/></div>
+      <div class="form-group"><label>Email</label><input type="email" id="signupEmail" placeholder="you@example.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="signupPass" placeholder="Min. 8 characters"/></div>
+      <button class="form-submit" onclick="handleSignup()">Start Free Trial →</button>
+      <p class="modal-switch">Already have an account? <a onclick="closeModal('signup');openModal('login')">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">×</button>
+    <h3>Welcome back</h3>
+    <p class="modal-sub">Sign in to continue your practice.</p>
+    <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="you@example.com"/></div>
+    <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Your password"/></div>
+    <button class="form-submit" onclick="handleLogin()">Sign In →</button>
+    <p class="modal-switch">New to ZenFlow? <a onclick="closeModal('login');openModal('signup')">Start free trial</a></p>
+  </div>
+</div>
+
+<script>
+// ── PAGE ROUTING ──
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='aicoach') document.getElementById('quickPrompts').style.display = chatHistory.length>1 ? 'none' : 'grid';
+}
+
+// ── MODALS ──
+function openModal(t){document.getElementById(t+'Modal').classList.add('open')}
+function closeModal(t){document.getElementById(t+'Modal').classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')}));
+
+function handleSignup(){
+  const name=document.getElementById('signupName').value;
+  if(!name){alert('Please enter your name');return}
+  document.getElementById('signupContent').innerHTML=`<div class="success-msg"><div class="success-icon">✅</div><div class="success-title">Welcome, ${name}!</div><p class="success-text">Your account is ready. Start exploring ZenFlow.</p><button class="form-submit" style="margin-top:20px" onclick="closeModal('signup');showPage('aicoach')">Meet Your AI Coach →</button></div>`;
+}
+function handleLogin(){closeModal('login');showPage('aicoach')}
+
+// ── BREATHE ANIMATION ──
+const breatheSteps=[{label:'Inhale',time:'4 seconds',bg:'linear-gradient(135deg,#a5c0a5,#557f55)',dur:4000},{label:'Hold',time:'1.5 seconds',bg:'linear-gradient(135deg,#d4c4b5,#9a7f6e)',dur:1500},{label:'Exhale',time:'4 seconds',bg:'linear-gradient(135deg,#93c5fd,#6366f1)',dur:4000}];
+let bStep=0;
+function nextBreathe(){
+  const c=document.getElementById('breatheCircle');
+  const l=document.getElementById('breatheLabel');
+  const t=document.getElementById('breatheTime');
+  if(!c)return;
+  const s=breatheSteps[bStep%3];
+  c.style.background=s.bg;
+  l.textContent=s.label;
+  t.textContent=s.time;
+  bStep++;
+  setTimeout(nextBreathe,breatheSteps[(bStep-1)%3].dur);
+}
+setTimeout(nextBreathe,1000);
+
+// ── YOGA FILTER ──
+function filterYoga(cat){
+  document.querySelectorAll('[id^="filter-"]').forEach(b=>{b.style.background='#fff';b.style.color='var(--text-mid)';b.style.border='1px solid rgba(85,127,85,0.2)'});
+  const active=document.getElementById('filter-'+cat);
+  if(active){active.style.background='var(--sage)';active.style.color='#fff';active.style.border='none'}
+  document.querySelectorAll('.yoga-class').forEach(c=>{
+    c.style.display=(cat==='All'||c.dataset.cat===cat)?'block':'none';
+  });
+}
+
+// ── AI CHAT ──
+let chatHistory=[];
+let voiceEnabled=true;
+let isListening=false;
+let recognition=null;
+
+async function sendMessage(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();
+  if(!text)return;
+  input.value='';
+  document.getElementById('quickPrompts').style.display='none';
+  addMessage('user',text);
+  chatHistory.push({role:'user',content:text});
+  showTyping();
+  try{
+    const res=await fetch('/api/ai-coach',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:chatHistory})
+    });
+    if(!res.ok){
+      const err=await res.json().catch(()=>({}));
+      throw new Error(err.error||'API error '+res.status);
+    }
+    const data=await res.json();
+    hideTyping();
+    const reply=data.reply||"Sorry, I couldn't get a response. Please try again.";
+    addMessage('ai',reply);
+    chatHistory.push({role:'assistant',content:reply});
+    if(voiceEnabled)speakText(reply);
+  }catch(e){
+    hideTyping();
+    addMessage('ai','⚠️ '+e.message);
+    document.getElementById('apiNotice').style.display='block';
+  }
+}
+
+function sendQuick(text){
+  document.getElementById('chatInput').value=text;
+  sendMessage();
+}
+
+function addMessage(role,text){
+  const msgs=document.getElementById('chatMessages');
+  const div=document.createElement('div');
+  div.className='msg msg-'+role;
+  div.innerHTML=`<div class="msg-avatar">${role==='ai'?'Z':'Y'}</div><div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+let typingEl=null;
+function showTyping(){
+  const msgs=document.getElementById('chatMessages');
+  typingEl=document.createElement('div');
+  typingEl.className='msg msg-ai';
+  typingEl.id='typingIndicator';
+  typingEl.innerHTML='<div class="msg-avatar">Z</div><div class="typing"><div class="typing-dot" style="animation-delay:0s"></div><div class="typing-dot" style="animation-delay:.2s"></div><div class="typing-dot" style="animation-delay:.4s"></div></div>';
+  msgs.appendChild(typingEl);
+  msgs.scrollTop=msgs.scrollHeight;
+  const status=document.getElementById('zaraStatus');
+  if(status)status.innerHTML='<span class="status-dot" style="background:#f59e0b"></span>Thinking...';
+}
+function hideTyping(){
+  const t=document.getElementById('typingIndicator');
+  if(t)t.remove();
+  const status=document.getElementById('zaraStatus');
+  if(status)status.innerHTML='<span class="status-dot"></span>Ready to help';
+}
+
+// ── TTS ──
+function speakText(text){
+  if(!voiceEnabled||!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text.substring(0,300));
+  u.rate=0.9;u.pitch=1.05;
+  const voices=window.speechSynthesis.getVoices();
+  const v=voices.find(v=>v.name.includes('Samantha')||v.name.includes('Karen')||v.lang==='en-US');
+  if(v)u.voice=v;
+  window.speechSynthesis.speak(u);
+}
+function toggleVoice(){
+  voiceEnabled=!voiceEnabled;
+  const btn=document.getElementById('voiceBtn');
+  if(btn)btn.textContent=voiceEnabled?'🔊':'🔇';
+  if(!voiceEnabled&&window.speechSynthesis)window.speechSynthesis.cancel();
+}
+
+// ── STT ──
+function toggleListen(){
+  if(isListening){stopListen();return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert('Voice not supported. Try Chrome browser.');return}
+  recognition=new SR();
+  recognition.lang='en-US';
+  recognition.continuous=false;
+  recognition.interimResults=false;
+  recognition.onresult=function(e){
+    document.getElementById('chatInput').value=e.results[0][0].transcript;
+    stopListen();
+  };
+  recognition.onerror=()=>stopListen();
+  recognition.onend=()=>stopListen();
+  recognition.start();
+  isListening=true;
+  const btn=document.getElementById('micBtn');
+  if(btn){btn.classList.add('listening');btn.textContent='🛑'}
+}
+function stopListen(){
+  if(recognition)recognition.stop();
+  isListening=false;
+  const btn=document.getElementById('micBtn');
+  if(btn){btn.classList.remove('listening');btn.textContent='🎙️'}
+}
+</script>
+</body>
+</html>
